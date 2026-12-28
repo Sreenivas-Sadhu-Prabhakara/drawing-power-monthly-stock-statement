@@ -148,3 +148,19 @@ func TestInterfaceIsServed(t *testing.T) {
 		t.Errorf("index: %d", rec.Code)
 	}
 }
+
+// Review, checked in Chromium at 390px: a stale statement still showed a green
+// "Can still be drawn" tile, and a refused save showed its reason only in the
+// status line above the tabs, a screen away from the button on a phone.
+func TestServedPageHidesStaleTilesAndShowsRefusals(t *testing.T) {
+	s, _ := newTestServer(t)
+	req := httptest.NewRequest("GET", "/assets/app.js", nil)
+	rec := httptest.NewRecorder()
+	s.ServeHTTP(rec, req)
+	js := rec.Body.String()
+	for _, want := range []string{`if (level !== "unknown" && !r.stale) {`, `flash(e.message, "bad"); $("flash").scrollIntoView(`} {
+		if !strings.Contains(js, want) {
+			t.Errorf("app.js is missing %q", want)
+		}
+	}
+}

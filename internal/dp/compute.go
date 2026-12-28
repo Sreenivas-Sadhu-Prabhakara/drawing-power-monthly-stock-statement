@@ -329,9 +329,11 @@ func verdict(r Result) Verdict {
 		v.Text += ", on the figures entered."
 	}
 	if r.Stale {
-		v.Text += fmt.Sprintf(" This statement is more than three months old (it ran to %s): RBI's directions deem the balance irregular when drawing power rests on a statement that old. Prepare a current statement.", r.StaleAfter)
-		if v.Level == "ok" {
-			v.Level, v.Head = "bad", "Statement too old to support drawing power"
+		old := fmt.Sprintf("This statement is more than three months old (it ran to %s): RBI's directions deem the balance irregular when drawing power rests on a statement that old. Prepare a current statement.", r.StaleAfter)
+		if v.Level != "bad" { // para 15(4): the whole balance is irregular, so no "you can draw" headline or text
+			v = Verdict{"bad", "Statement too old to support drawing power", old}
+		} else {
+			v.Text += " " + old
 		}
 	}
 	if r.Draft {

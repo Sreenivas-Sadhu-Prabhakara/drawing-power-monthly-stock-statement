@@ -59,3 +59,24 @@ func TestCSVImportRefusesEmptyAndBadHeaders(t *testing.T) {
 		t.Errorf("%v %+v", err, c)
 	}
 }
+
+// Review: the reader took rows of any length, so an unquoted 2,50,000 split
+// into "2", "50" and "000" and a Rs 2,50,000 creditor imported as Rs 2,
+// overstating paid stock and drawing power with no error.
+func TestCSVRowWithTheWrongNumberOfCellsIsRefused(t *testing.T) {
+	asOf, _ := ParseDate("2026-11-30")
+	for name, c := range map[string]struct{ section, raw string }{
+		"creditor, unquoted lakh": {SecCreditors, "party,amount,ref\nSteel Supplier,2,50,000,B-17\nPaint Co,15000,P-2\n"},
+		"debtor, unquoted lakh":   {SecDebtors, "party,invoice,invoice_date,amount\nAsha Motors,101,2026-11-10,6,00,000\n"},
+		"short row":               {SecCreditors, "party,amount,ref\nPaint Co,15000\n"},
+	} {
+		_, _, cr, err := ParseCSV(c.section, []byte(c.raw), asOf)
+		if err == nil || cr != nil || !strings.Contains(err.Error(), "line 2") || !strings.Contains(err.Error(), "quotes") {
+			t.Errorf("%s: want the row refused by line with a word about quotes, got %v %+v", name, err, cr)
+		}
+	}
+	_, _, cr, err := ParseCSV(SecCreditors, []byte("party,amount,ref\nSteel Supplier,\"2,50,000\",B-17\n"), asOf)
+	if err != nil || len(cr) != 1 || cr[0].Amount != 250000*100 {
+		t.Errorf("a quoted amount must still import: %v %+v", err, cr)
+	}
+}

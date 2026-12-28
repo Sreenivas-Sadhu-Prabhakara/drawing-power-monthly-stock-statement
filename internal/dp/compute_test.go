@@ -247,3 +247,18 @@ func TestLookAlikeCustomersAreNamed(t *testing.T) {
 		t.Errorf("look-alike and mixed exclusion warnings: %v", r.Issues)
 	}
 }
+
+// Review: a stale statement with a planned drawal stayed "warn" and headlined
+// "You can draw at most ...". Para 15(4) deems the whole balance irregular, so
+// staleness outranks the planned-drawal warning.
+func TestStaleOutranksPlannedDrawal(t *testing.T) {
+	s := example()
+	s.Position = Position{Outstanding: p64(22 * lakh), Planned: 3 * lakh} // a planned breach, as in TestPlannedDrawalWarns
+	r := Compute(s, DayOf(time.Date(2027, 3, 1, 12, 0, 0, 0, time.UTC)))
+	if !r.Stale || r.Verdict.Level != "bad" || r.Verdict.Head != "Statement too old to support drawing power" {
+		t.Errorf("a stale statement must not read as a mere warning: %+v", r.Verdict)
+	}
+	if strings.Contains(r.Verdict.Text, "draw at most") || strings.Contains(r.Verdict.Text, "can still be drawn") {
+		t.Errorf("a stale statement must not say how much can be drawn: %s", r.Verdict.Text)
+	}
+}

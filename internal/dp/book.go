@@ -70,7 +70,7 @@ func (b *Book) Create(asOfText string, now time.Time) (*Statement, error) {
 			return nil, fmt.Errorf("there is already a statement as on %s (number %d): open it, or revise it if it is finalised", s.AsOf, s.ID)
 		}
 	}
-	s := Statement{ID: b.NextID, AsOf: ISO(asOf), CreatedAt: now.UTC().Format(time.RFC3339), Status: Draft, NextLine: 1,
+	s := Statement{ID: b.NextID, AsOf: ISO(asOf), CreatedAt: now.Format(time.RFC3339), Status: Draft, NextLine: 1,
 		Stock: []StockLine{}, Debtors: []Debtor{}, Creditors: []Creditor{}}
 	if prev := b.Latest(); prev != nil {
 		s.Terms = prev.Terms
@@ -100,7 +100,7 @@ func (b *Book) SetTerms(id int, in TermsInput, now time.Time) error {
 	case s.Terms.Confirmed:
 		t.ConfirmedAt = s.Terms.ConfirmedAt
 	default:
-		t.ConfirmedAt = now.UTC().Format(time.RFC3339)
+		t.ConfirmedAt = now.Format(time.RFC3339)
 	}
 	s.Terms = t
 	return nil
@@ -280,7 +280,7 @@ func (b *Book) Finalise(id int, now time.Time) error {
 		return errors.New("cannot finalise a statement with no stock and no book debts")
 	}
 	s.Status = Final
-	s.FinalisedAt = now.UTC().Format(time.RFC3339)
+	s.FinalisedAt = now.Format(time.RFC3339)
 	if s.Revises != 0 {
 		if orig, err := b.Find(s.Revises); err == nil {
 			orig.SupersededBy = s.ID
@@ -308,7 +308,7 @@ func (b *Book) Revise(id int, now time.Time) (*Statement, error) {
 	}
 	c := *orig
 	c.ID = b.NextID
-	c.CreatedAt = now.UTC().Format(time.RFC3339)
+	c.CreatedAt = now.Format(time.RFC3339)
 	c.Status, c.FinalisedAt, c.Revises, c.SupersededBy = Draft, "", orig.ID, 0
 	c.Stock = append([]StockLine{}, orig.Stock...)
 	c.Debtors = append([]Debtor{}, orig.Debtors...)

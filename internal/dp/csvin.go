@@ -90,6 +90,11 @@ func ParseCSV(section string, raw []byte, asOf time.Time) ([]StockLine, []Debtor
 			continue
 		}
 		rows++
+		if len(rec) != len(header) {
+			// An unquoted 2,50,000 splits into three cells and would read as Rs 2.
+			problems = append(problems, fmt.Sprintf("line %d: %d cells where the header has %d; an amount with commas must be in quotes, as in \"2,50,000\" (a spreadsheet saves it that way)", line, len(rec), len(header)))
+			continue
+		}
 		if rows > MaxImportRows {
 			return nil, nil, nil, fmt.Errorf("more than %d rows: split the file", MaxImportRows)
 		}

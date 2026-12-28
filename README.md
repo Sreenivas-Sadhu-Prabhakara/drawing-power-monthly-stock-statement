@@ -75,7 +75,9 @@ creditors: party,amount,ref
 ```
 
 Amounts are in rupees: `1,00,000`, `100,000` or `100000.50`. A comma anywhere else (`1,5`, `80,50`) is refused,
-and so is a third decimal place. Dates are `YYYY-MM-DD` or day-first `DD/MM/YYYY`.
+and so is a third decimal place. An amount with commas must be in quotes (`"2,50,000"`), as a spreadsheet
+saves it; a row with more or fewer cells than the header is refused, so an unquoted `2,50,000` can never be read as
+Rs 2. Dates are `YYYY-MM-DD` or day-first `DD/MM/YYYY`.
 
 ## Your data
 

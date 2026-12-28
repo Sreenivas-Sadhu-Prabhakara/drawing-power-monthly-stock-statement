@@ -4,6 +4,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 )
 
 func confirmedTerms() TermsInput {
@@ -236,4 +237,30 @@ func mustFind(t *testing.T, b *Book, id int) *Statement {
 		t.Fatal(err)
 	}
 	return s
+}
+
+// Review: recording times were written in UTC, so a statement finalised at
+// 02:00 in India printed "Finalised (recorded) 2026-11-30T20:30:00Z", the day
+// before. They are now local time with the offset.
+func TestRecordingTimesPrintTheLocalDay(t *testing.T) {
+	ist := time.FixedZone("IST", 5*3600+1800)
+	at := time.Date(2026, 12, 1, 2, 0, 0, 0, ist)
+	b := New()
+	st, err := b.Create("2026-11-30", at)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fill(t, b, st.ID)
+	if err := b.SetTerms(st.ID, confirmedTerms(), at); err != nil {
+		t.Fatal(err)
+	}
+	if err := b.Finalise(st.ID, at); err != nil {
+		t.Fatal(err)
+	}
+	got := mustFind(t, b, st.ID)
+	for name, v := range map[string]string{"created": got.CreatedAt, "finalised": got.FinalisedAt} {
+		if !strings.HasPrefix(v, "2026-12-01T02:00:00+05:30") {
+			t.Errorf("%s recorded as %q, want the local day and time", name, v)
+		}
+	}
 }

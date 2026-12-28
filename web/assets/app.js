@@ -60,7 +60,7 @@
   }
   function act(method, url, body, okMsg, raw) {
     return api(method, url, body, raw).then(function (j) { flash(okMsg, "ok"); return load().then(function () { return j; }); })
-      .catch(function (e) { flash(e.message, "bad"); throw e; });
+      .catch(function (e) { flash(e.message, "bad"); $("flash").scrollIntoView({ block: "center" }); throw e; });
   }
 
   function view() {
@@ -294,9 +294,9 @@
     vd.appendChild(h("div", { class: "verdict " + level, role: "status" },
       h("div", { class: "vhead", text: (level === "ok" ? "✓ " : level === "unknown" ? "? " : "! ") + r.verdict.head }),
       h("p", { text: r.verdict.text })));
-    // No figure tiles while a figure is missing or a line is in error: an inflated
-    // "can still be drawn" beside a "not reliable" verdict is still read as an answer.
-    if (level !== "unknown") {
+    // No figure tiles while a figure is missing, a line is in error or the statement is stale: an
+    // inflated "can still be drawn" beside a "not reliable" verdict is still read as an answer.
+    if (level !== "unknown" && !r.stale) {
       vd.appendChild(h("div", { class: "stats" },
         stat("Drawing power available", rs(r.availableDP), r.limitBinds ? "capped at the sanctioned limit" : "computed; under the limit", ""),
         stat("Balance outstanding", r.hasOutstanding ? rs(r.outstanding) : "not entered", r.hasOutstanding ? "utilisation " + pct(r.utilisationBP) : "enter it above", r.excessOverDP > 0 ? "bad" : ""),
