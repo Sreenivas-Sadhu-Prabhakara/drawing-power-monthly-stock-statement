@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Drawing Power &amp; Monthly Stock Statement · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Drawing Power <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your statements are stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Finance · India · cash-credit borrowers</p>
+    <h1>Drawing power and the monthly stock statement</h1>
+    <p class="lede">Enter the month's stock, book debts and creditors. The tool applies the margins and the age limit from your sanction letter, leaves out unpaid stock and over-age debts, works out drawing power against the sanctioned limit, warns when the balance or a planned drawal goes beyond it, and lays out the statement for printing.</p>
+    <div class="who">
+      <span class="pill">MSMEs with a cash-credit or overdraft limit</span>
+      <span class="pill reg">RBI IRAC Directions 2025, para 15 · margins from your sanction letter</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="pickline">
+    <div class="field">
+      <label for="pick">Statement <span class="hint">every tab works on this one</span></label>
+      <select id="pick"></select>
+    </div>
+    <p class="pickstatus" id="pick-status" role="status"></p>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="statements" aria-pressed="true">Statements</button>
+    <button type="button" data-tab="terms" aria-pressed="false">Sanction terms</button>
+    <button type="button" data-tab="stock" aria-pressed="false">Stock</button>
+    <button type="button" data-tab="debtors" aria-pressed="false">Book debts</button>
+    <button type="button" data-tab="creditors" aria-pressed="false">Creditors</button>
+    <button type="button" data-tab="dp" aria-pressed="false">Drawing power</button>
+    <button type="button" data-tab="print" aria-pressed="false">Print statement</button>
+    <button type="button" data-tab="about" aria-pressed="false">Rules &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- statements -->
+  <section class="card panel" id="panel-statements">
+    <h2>Monthly statements</h2>
+    <form id="new-form" class="inline-form" autocomplete="off">
+      <div class="field">
+        <label for="new-asof">New statement as on <span class="hint">usually the last day of the month just ended</span></label>
+        <div class="inp"><input type="date" id="new-asof" required></div>
+      </div>
+      <button class="btn primary" type="submit">Start statement</button>
+    </form>
+    <p class="hint">A new statement copies the sanction figures from the latest one, for you to confirm again. Stock, debts, creditors and the balance always start empty: last month's figures are not this month's.</p>
+    <div id="list"></div>
+    <p class="note">A finalised statement is what you gave the bank. It cannot be edited or deleted. To correct it, use <strong>Revise</strong>: that opens a new draft that names the statement it replaces, and once finalised the old one is marked superseded and kept.</p>
+  </section>
+
+  <!-- terms -->
+  <section class="card panel" id="panel-terms" hidden>
+    <h2>Sanction terms for this statement</h2>
+    <p class="hint">Copy every figure from the bank's sanction letter. The tool has no default margin or age limit: RBI does not set them, each bank does. Changing a figure clears the confirmation.</p>
+    <form id="terms-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="t-borrower">Borrower</label><div class="inp"><input type="text" id="t-borrower" maxlength="120"></div></div>
+        <div class="field"><label for="t-account">Cash-credit account <span class="hint">as you want it printed</span></label><div class="inp"><input type="text" id="t-account" maxlength="40"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="t-bank">Bank</label><div class="inp"><input type="text" id="t-bank" maxlength="80"></div></div>
+        <div class="field"><label for="t-branch">Branch</label><div class="inp"><input type="text" id="t-branch" maxlength="80"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="t-sref">Sanction letter reference</label><div class="inp"><input type="text" id="t-sref" maxlength="80"></div></div>
+        <div class="field"><label for="t-sdate">Sanction letter date</label><div class="inp"><input type="date" id="t-sdate"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="t-limit">Sanctioned limit <span class="hint">rupees</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="t-limit" class="fig" placeholder="as in the sanction letter"></div></div>
+        <div class="field"><label for="t-cutoff">Book debts counted up to <span class="hint">days from invoice date</span></label><div class="inp has-suf"><input type="text" inputmode="numeric" id="t-cutoff" class="fig" placeholder="from the sanction letter"><span class="suf">days</span></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="t-smargin">Margin on stock</label><div class="inp has-suf"><input type="text" inputmode="decimal" id="t-smargin" class="fig" placeholder="from the sanction letter"><span class="suf">%</span></div></div>
+        <div class="field"><label for="t-dmargin">Margin on book debts</label><div class="inp has-suf"><input type="text" inputmode="decimal" id="t-dmargin" class="fig" placeholder="from the sanction letter"><span class="suf">%</span></div></div>
+      </div>
+      <label class="checkrow" for="t-confirmed"><input type="checkbox" id="t-confirmed"> <span>I have read the limit, both margins and the age limit against the sanction letter, and they match it.</span></label>
+      <p class="note" id="terms-state"></p>
+      <div class="btnrow"><button class="btn primary" type="submit" id="terms-save">Save terms</button></div>
+    </form>
+  </section>
+
+  <!-- stock -->
+  <section class="card panel" id="panel-stock" hidden>
+    <h2>Stock as on the statement date</h2>
+    <form id="stock-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="s-category">Category</label><select id="s-category"></select></div>
+        <div class="field"><label for="s-description">Description</label><div class="inp"><input type="text" id="s-description" maxlength="120" placeholder="what the stock is"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-quantity">Quantity <span class="hint">optional</span></label><div class="inp"><input type="text" inputmode="decimal" id="s-quantity"></div></div>
+        <div class="field"><label for="s-unit">Unit</label><div class="inp"><input type="text" id="s-unit" maxlength="20" placeholder="kg, pcs, m"></div></div>
+        <div class="field"><label for="s-value">Value <span class="hint">rupees, at cost or market, whichever is lower</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="s-value"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="s-exclude">Counted for drawing power?</label><select id="s-exclude"></select></div>
+        <div class="field"><label for="s-note">Note</label><div class="inp"><input type="text" id="s-note" maxlength="200"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit" id="stock-save">Add stock line</button><button class="btn ghost" type="button" id="stock-cancel" hidden>Cancel edit</button></div>
+    </form>
+    <div id="stock-table"></div>
+    <details class="import"><summary>Import stock from a CSV file</summary><div class="importbox" data-section="stock"></div></details>
+  </section>
+
+  <!-- debtors -->
+  <section class="card panel" id="panel-debtors" hidden>
+    <h2>Book debts outstanding on the statement date</h2>
+    <p class="hint">One line per unpaid invoice, at the amount still owed. Age is counted from the invoice date to the statement date. A debt older than the limit in the sanction terms is left out automatically.</p>
+    <form id="debtor-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="d-party">Customer</label><div class="inp"><input type="text" id="d-party" maxlength="120"></div></div>
+        <div class="field"><label for="d-invoice">Invoice number</label><div class="inp"><input type="text" id="d-invoice" maxlength="40"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="d-date">Invoice date</label><div class="inp"><input type="date" id="d-date"></div></div>
+        <div class="field"><label for="d-amount">Amount still owed <span class="hint">rupees</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="d-amount"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="d-exclude">Counted for drawing power?</label><select id="d-exclude"></select></div>
+        <div class="field"><label for="d-note">Note</label><div class="inp"><input type="text" id="d-note" maxlength="200"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit" id="debtor-save">Add book debt</button><button class="btn ghost" type="button" id="debtor-cancel" hidden>Cancel edit</button></div>
+    </form>
+    <div id="debtor-ages"></div>
+    <div id="debtor-table"></div>
+    <details class="import"><summary>Import book debts from a CSV file</summary><div class="importbox" data-section="debtors"></div></details>
+  </section>
+
+  <!-- creditors -->
+  <section class="card panel" id="panel-creditors" hidden>
+    <h2>Sundry creditors for goods, unpaid on the statement date</h2>
+    <p class="hint">What you still owe suppliers for the stock. It is taken off the stock, because the bank does not lend against goods it has not been paid for.</p>
+    <form id="creditor-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="c-party">Supplier</label><div class="inp"><input type="text" id="c-party" maxlength="120"></div></div>
+        <div class="field"><label for="c-ref">Bill <span class="hint">optional</span></label><div class="inp"><input type="text" id="c-ref" maxlength="40"></div></div>
+        <div class="field"><label for="c-amount">Amount unpaid <span class="hint">rupees</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="c-amount"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit" id="creditor-save">Add creditor</button><button class="btn ghost" type="button" id="creditor-cancel" hidden>Cancel edit</button></div>
+    </form>
+    <div id="creditor-table"></div>
+    <details class="import"><summary>Import creditors from a CSV file</summary><div class="importbox" data-section="creditors"></div></details>
+  </section>
+
+  <!-- drawing power -->
+  <section class="card panel" id="panel-dp" hidden>
+    <h2>Drawing power and the account balance</h2>
+    <form id="position-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="p-outstanding">Balance outstanding on the statement date <span class="hint">debit balance, rupees</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="p-outstanding" placeholder="from the bank statement"></div></div>
+        <div class="field"><label for="p-planned">Further drawal you plan <span class="hint">optional, rupees</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="p-planned"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit" id="position-save">Save and check</button></div>
+    </form>
+    <div id="verdict"></div>
+    <ul class="issues" id="issues"></ul>
+    <div id="workings"></div>
+    <p class="note">The method: stock counted less unpaid creditors is paid stock; creditors beyond the stock come off book debts too. Each is reduced by its margin and rounded down to the paisa. Drawing power is the two together, capped at the sanctioned limit. Your bank's sanction letter may deduct or cap differently: where it does, the bank's figure governs. A balance beyond drawing power for 90 days in a row makes the account "out of order" under RBI's directions; this tool sees one day only.</p>
+  </section>
+
+  <!-- print -->
+  <section class="card panel" id="panel-print" hidden>
+    <h2 class="noprint">Print the statement</h2>
+    <p class="note noprint" id="layout-notice"></p>
+    <div class="btnrow"><button class="btn primary" type="button" id="print-btn">Print</button></div>
+    <div id="doc"></div>
+  </section>
+
+  <!-- about -->
+  <section class="card panel" id="panel-about" hidden>
+    <h2>The rules this tool follows, and where your data is</h2>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown stack">
+        <thead><tr><th>Rule</th><th>Source</th><th>What the tool does</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Rule">Drawing power is arrived at from a current stock statement; statements relied on must not be older than three months; the balance drawn on drawing power from an older statement is deemed irregular.</td><td data-label="Source">RBI (Commercial Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025, para 15(2)–(4). Read 29 Dec 2026.</td><td data-label="What the tool does">Marks a statement stale the day after its date plus three calendar months. Counting three months that way is this tool's reading.</td></tr>
+          <tr><td data-label="Rule">A cash-credit account is "out of order" if the balance stays beyond the sanctioned limit or drawing power for 90 days in a row (among other tests).</td><td data-label="Source">Same Directions, para 5(7).</td><td data-label="What the tool does">Says so beside an excess. It does not track balances day by day, so it cannot say when 90 days are reached.</td></tr>
+          <tr><td data-label="Rule">Margins on stock and book debts, the age limit for book debts, and how creditors are deducted.</td><td data-label="Source">Your bank's sanction letter. No RBI source sets them.</td><td data-label="What the tool does">You enter them; nothing is defaulted. Output is stamped DRAFT until you confirm them, and a statement cannot be finalised before.</td></tr>
+          <tr><td data-label="Rule">The form of the stock statement.</td><td data-label="Source">Each bank's own form. None is prescribed by RBI.</td><td data-label="What the tool does">Prints this tool's own working layout and says so on the page.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub">Your data</h3>
+    <p class="hint">Everything is in one file on this machine: <code id="data-path"></code>. It is readable by your own user account only, and holds your stock, your customers' names and amounts, and your bank account details. Nothing is sent anywhere. Back it up yourself. One file holds one account: to keep a second account apart, start the tool with another <code>-data</code> file.</p>
+    <h3 class="sub">CSV columns for import</h3>
+    <div class="tablewrap" tabindex="0"><table class="breakdown stack" id="csv-help"><thead><tr><th>Section</th><th>Header line</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint">Amounts in rupees: 1,00,000 or 100,000 or 100000.50. A comma anywhere else is refused. Dates as YYYY-MM-DD or DD/MM/YYYY (day first). The <em>excluded</em> column takes a reason code (below) or blank for counted. One wrong row and nothing is imported.</p>
+    <p class="hint" id="codes-help"></p>
+    <h3 class="sub">Related Open MSME tools</h3>
+    <ul class="links">
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/dso-receivables-aging-tracker/">DSO &amp; Receivables Aging Tracker</a>: chase the debts that fall outside drawing power.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/13-week-cash-flow-forecaster/">13-Week Cash-Flow Forecaster</a>: see the weeks when you will need to draw.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/payables-triage-pay-this-week/">Payables Triage</a>: which suppliers to pay first.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All Open MSME tools</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> · MIT licence · works offline</span>
+    <span>Checks your arithmetic, not your bank's decision.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

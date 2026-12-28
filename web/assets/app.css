@@ -1,0 +1,123 @@
+/* Drawing power tool: the parts the shared kit does not carry. Built from the
+   kit's tokens so both themes work without a second palette. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 24px 0 8px; font-size: .98rem; }
+.panel p.hint, .hint { font-size: .85rem; color: var(--ink-3); max-width: 72ch; }
+.empty { font-size: .9rem; color: var(--ink-3); padding: 8px 0; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; white-space: pre-line;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ink); }
+
+.pickline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: end; margin: 22px 0 0; }
+.pickline .field { margin: 0; }
+.pickstatus { margin: 0 0 10px; font-size: .85rem; color: var(--ink-2); }
+@media (max-width: 640px) { .pickline { grid-template-columns: 1fr; } }
+
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.row2 > *, .row3 > * { min-width: 0; }
+@media (max-width: 640px) { .row2, .row3 { grid-template-columns: 1fr; } }
+
+.inline-form { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.inline-form .field { margin: 0; flex: 1 1 220px; }
+
+input[type=date] { width: 100%; font: inherit; font-size: .95rem; padding: 10px 13px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+input[type=date]:focus { outline: 2px solid var(--tool); outline-offset: 1px; border-color: var(--tool); }
+input[type=file] { width: 100%; font: inherit; font-size: .9rem; padding: 9px 11px; border-radius: 9px;
+  border: 1px dashed var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+input:disabled, select:disabled, button:disabled { opacity: .55; cursor: not-allowed; }
+
+.checkrow { display: flex; align-items: flex-start; gap: 9px; margin: 4px 0 10px; font-size: .9rem; color: var(--ink-2); }
+.checkrow input[type=checkbox] { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--tool); flex: none; }
+
+.note.ok { border-left-color: var(--ok); color: var(--ink-2); }
+.note.bad { border-left-color: var(--bad); color: var(--ink-2); }
+
+.mini { font: inherit; font-size: .8rem; cursor: pointer; border: 1px solid var(--line-2); background: var(--surface);
+  color: var(--ink); border-radius: 7px; padding: 5px 9px; }
+.mini:hover { border-color: var(--ink-3); }
+.mini.danger { color: var(--bad); }
+.acts { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+
+.tablewrap { overflow-x: auto; margin: 10px 0; }
+.breakdown th { font-size: .78rem; color: var(--ink-3); font-weight: 600; }
+.breakdown td.warncell { color: var(--warn); }
+.breakdown td.badcell { color: var(--bad); font-weight: 600; }
+.breakdown tr.rowmain th, .breakdown tr.rowmain td { font-weight: 700; color: var(--ink); }
+.breakdown.workings th { font-size: .9rem; color: var(--ink-2); font-weight: 400; text-align: left; }
+.breakdown tfoot td { font-weight: 700; border-top: 2px solid var(--line-2); }
+
+/* A table on a phone: each row becomes a block of labelled lines, so no
+   number is cut and no button falls off the edge. */
+@media (max-width: 640px) {
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tfoot, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; margin: 0 0 10px; }
+  table.stack td { display: flex; justify-content: space-between; gap: 12px; border: none; padding: 4px 0; text-align: right; overflow-wrap: anywhere; }
+  table.stack td.num { text-align: right; }
+  table.stack td::before { content: attr(data-label); color: var(--ink-3); font-size: .8rem; font-family: var(--sans); text-align: left; flex: none; max-width: 45%; }
+  table.stack td:empty { display: none; }
+  table.stack tfoot td:empty { display: none; }
+  .tablewrap { overflow-x: visible; }
+}
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; min-width: 0; }
+.stat .k { font-size: .78rem; color: var(--ink-2); }
+.stat .v { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; overflow-wrap: anywhere; }
+.stat .s { font-size: .78rem; color: var(--ink-2); margin-top: 2px; }
+.stat.bad .v { color: var(--bad); }
+.stat.risk .v { color: var(--warn); }
+.stat.ok .v { color: var(--ok); }
+
+.verdict { border: 1px solid var(--line); border-left: 4px solid var(--line-2); border-radius: var(--radius); padding: 14px 16px; margin: 16px 0 6px; background: var(--surface); }
+.verdict .vhead { font-weight: 800; font-size: 1.1rem; }
+.verdict p { margin: 6px 0 0; color: var(--ink-2); font-size: .92rem; }
+.verdict.ok { border-left-color: var(--ok); } .verdict.ok .vhead { color: var(--ok); }
+.verdict.warn { border-left-color: var(--warn); } .verdict.warn .vhead { color: var(--warn); }
+.verdict.bad { border-left-color: var(--bad); } .verdict.bad .vhead { color: var(--bad); }
+.verdict.unknown .vhead { color: var(--ink); }
+
+.issues { list-style: none; padding: 0; margin: 10px 0; font-size: .88rem; }
+.issues li { padding: 7px 10px; border-left: 3px solid var(--line-2); margin: 0 0 6px; background: var(--surface); color: var(--ink-2); }
+.issues li.bad { border-left-color: var(--bad); }
+.issues li.warn { border-left-color: var(--warn); }
+.issues li.info { border-left-color: var(--ok); }
+
+details.import { margin-top: 16px; }
+details.import summary { cursor: pointer; font-weight: 600; color: var(--ink-2); font-size: .9rem; }
+.importbox { padding: 10px 0 0; }
+.links { font-size: .9rem; }
+code { font-family: var(--mono); font-size: .85em; overflow-wrap: anywhere; }
+
+/* the printed statement */
+.paper-doc { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 14px; background: var(--surface); }
+.stamp { display: inline-block; font-family: var(--mono); font-weight: 700; font-size: .85rem; color: var(--bad);
+  border: 2px solid var(--bad); border-radius: 6px; padding: 4px 10px; margin: 0 0 10px; }
+.doc-title { font-size: 1.15rem; margin: 0 0 10px; }
+.doc-head { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; font-size: .88rem; margin: 0 0 12px; }
+.doc-head dt { color: var(--ink-3); } .doc-head dd { margin: 0; overflow-wrap: anywhere; }
+.doc-sec { font-size: .95rem; margin: 18px 0 4px; }
+.doc-notes { font-size: .82rem; color: var(--ink-2); padding-left: 18px; }
+.doc-notice { font-size: .82rem; color: var(--ink); border: 1px dashed var(--line-2); border-radius: 8px; padding: 8px 10px; }
+.sign p { font-size: .88rem; }
+.signrow { display: flex; justify-content: space-between; gap: 20px; margin-top: 44px; font-size: .85rem; }
+.signrow span { border-top: 1px solid var(--ink-3); padding-top: 4px; min-width: 40%; }
+@media (max-width: 480px) { .doc-head { grid-template-columns: 1fr; } .doc-head dd { margin-bottom: 6px; } }
+
+@media print {
+  .hero, .pickline, .tabs, .flash, .noprint, .topbar, .foot { display: none !important; }
+  .panel:not(#panel-print) { display: none !important; }
+  .paper-doc { border: none; padding: 0; }
+  .tablewrap { overflow: visible; }
+  table.stack thead { display: table-header-group; }
+  .breakdown { font-size: 9.5pt; }
+  .stamp { color: #000; border-color: #000; }
+}
+
+/* the footer link sits in running text: underline it, colour alone does not mark a link */
+.foot a { text-decoration: underline; text-underline-offset: 3px; }

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Drawing Power &amp; Monthly Stock Statement · Open MSME</title>
+<meta name="description" content="A free tool for Indian cash-credit borrowers: enter the month's stock, book debts and creditors, apply your sanction letter's margins and age limit, and see the drawing power, whether the balance breaches it, and a printable stock statement.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Drawing Power <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Finance · India · cash-credit borrowers</p>
+    <h1>Drawing power and the monthly stock statement</h1>
+    <p class="lede">Every month a cash-credit borrower tells the bank what stock and book debts it holds, and may draw only up to the drawing power those support. Done by hand it takes a day, and one over-age debt or one unpaid supplier left in makes the figure too high. This tool does the arithmetic, shows every step, and says plainly when the balance goes beyond it.</p>
+    <div class="who">
+      <span class="pill">MSMEs with a CC or OD limit against stock and book debts</span>
+      <span class="pill reg">RBI IRAC Directions 2025, para 15</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Stock</strong> by category, with any line you leave out (slow-moving, damaged, held for others) and why.</li>
+      <li><strong>Book debts</strong>, one line per unpaid invoice. Their age is counted from the invoice date to the statement date, and those older than your sanction's age limit are left out automatically.</li>
+      <li><strong>Creditors for goods</strong> come off the stock, because the bank does not lend against goods you have not paid for. If they are more than the stock, the excess comes off book debts too. It is never quietly dropped.</li>
+      <li><strong>Margins</strong> from your sanction letter, which you type in. There are no defaults, and every result is a DRAFT until you confirm the figures against the letter.</li>
+      <li><strong>Drawing power</strong>, capped at the sanctioned limit, against the <strong>balance outstanding</strong> and any <strong>drawal you plan</strong>. A blank balance is never read as zero.</li>
+      <li><strong>A printable statement</strong>, in this tool's own working layout. Banks each have their own form: copy the figures onto it, or ask your branch whether this layout will do.</li>
+    </ul>
+    <p>A finalised statement cannot be edited or deleted. A correction is a revision that names the statement it replaces, and the original is kept, marked superseded. Each statement keeps its own copy of the sanction terms, so a new margin next month never changes a statement already given to the bank.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>Every name and number below is invented to show the arithmetic. Statement as on 30 November 2026; sanctioned limit ₹40,00,000; margin 25% on stock and 40% on book debts; book debts counted up to 90 days.</p>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown">
+        <tbody>
+          <tr><th scope="row">Raw material ₹12,50,000 + finished goods ₹8,75,500.50 (₹1,20,000 slow-moving left out)</th><td class="num">₹21,25,500.50</td></tr>
+          <tr><th scope="row">Less: unpaid creditors for goods</th><td class="num">₹4,30,000.25</td></tr>
+          <tr><th scope="row">Paid stock</th><td class="num">₹16,95,500.25</td></tr>
+          <tr><th scope="row">Drawing power on stock: 75% of that, rounded down to the paisa</th><td class="num">₹12,71,625.18</td></tr>
+          <tr><th scope="row">Book debts: ₹4,40,000 at 20 days + ₹2,10,000 at exactly 90 days (₹1,00,000 at 91 days left out)</th><td class="num">₹6,50,000.00</td></tr>
+          <tr><th scope="row">Drawing power on book debts: 60%</th><td class="num">₹3,90,000.00</td></tr>
+          <tr class="total"><th scope="row">Drawing power (under the ₹40,00,000 limit)</th><td class="num">₹16,61,625.18</td></tr>
+          <tr><th scope="row">Balance outstanding</th><td class="num">₹15,50,000.00</td></tr>
+          <tr><th scope="row">Can still be drawn</th><td class="num">₹1,11,625.18</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A planned drawal of ₹1,00,000 leaves ₹11,625.18 and is within drawing power. Had the ₹4,40,000 bill been ₹3,40,000, drawing power would be ₹16,01,625.18, and the same drawal would go ₹48,374.82 beyond it. The tool says so before you draw.</p>
+
+    <h2>The rules it follows</h2>
+    <p><strong>RBI (Commercial Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025, paragraph 15:</strong> drawing power is arrived at from a current stock statement; statements relied on should not be older than three months; and the balance drawn on drawing power from an older statement is deemed irregular. The tool marks a statement stale the day after its date plus three calendar months. That way of counting is this tool's reading. <a href="https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13146">Read the Directions on rbi.org.in</a>.</p>
+    <p><strong>Paragraph 5(7)</strong> treats a cash-credit account as "out of order" when the balance stays beyond the limit or drawing power for 90 days in a row. The tool checks one date, so it cannot count those days for you.</p>
+    <p><strong>Margins, the age limit for book debts and how creditors are deducted are not set by RBI</strong> in any source we opened. They are in your sanction letter, and the tool takes them from you. Where your bank's method differs from the one shown above (category-wise margins, a cap on book debts), the bank's figure governs.</p>
+
+    <h2>How to run it</h2>
+    <pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/drawing-power-monthly-stock-statement
+cd drawing-power-monthly-stock-statement
+go build
+./drawing-power-monthly-stock-statement -addr 127.0.0.1:8080
+# open http://127.0.0.1:8080</code></pre>
+    <p>Go 1.25 or later, standard library only. Your data stays in one file on your machine, readable by your user account only. Nothing is sent anywhere.</p>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not know your bank's rules, value your stock, or replace a stock audit.</li>
+      <li>It does not track the balance day by day, so it cannot tell you when an account becomes "out of order".</li>
+      <li>Its printed layout is not your bank's form.</li>
+      <li>It does not make you compliant. It checks your arithmetic.</li>
+    </ul>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/dso-receivables-aging-tracker/">DSO &amp; Receivables Aging Tracker</a>: chase the debts that fall outside drawing power.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/13-week-cash-flow-forecaster/">13-Week Cash-Flow Forecaster</a>: see the weeks when you will need to draw.</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> · MIT licence</span>
+    <span>Checks your arithmetic, not your bank's decision.</span>
+  </div>
+</footer>
+<script src="assets/ui.js"></script>
+</body>
+</html>

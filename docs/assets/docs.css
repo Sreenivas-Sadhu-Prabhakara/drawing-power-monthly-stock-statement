@@ -1,0 +1,6 @@
+/* explainer page: the worked-example table and the footer link */
+.tablewrap { overflow-x: auto; margin: 12px 0; }
+.breakdown th[scope=row] { font-weight: 400; color: var(--ink-2); }
+.breakdown tr.total th { font-weight: 700; color: var(--ink); }
+.foot a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) { .breakdown th[scope=row] { font-size: .85rem; } }
